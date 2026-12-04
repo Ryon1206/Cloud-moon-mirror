@@ -92,7 +92,6 @@ const AD_DOMAINS = [
     'gomuraw.js',
     'vntsm.com'
 ];
-const INJECT_CODE = '';
 const DOWNLOAD_BUTTON_CODE = `
 <script>
 (function() {
