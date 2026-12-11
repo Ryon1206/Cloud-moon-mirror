@@ -3,7 +3,14 @@ const fetch = require('node-fetch');
 const https = require('https');
 const archiver = require('archiver');
 const app = express();
-
+// Githack など外部ドメインからのアクセスを許可（CORS対策）
+app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  if (req.method === 'OPTIONS') return res.sendStatus(200);
+  next();
+});
 // ==========================================
 // 1. 設定：Cloudflare Workers クラスター
 // ==========================================
